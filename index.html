@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSE 2026 放榜攻略 — F.6 家長會總結</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Serif+Display&display=swap');
+
+  :root {
+    --navy: #1a2744;
+    --sky: #4a7fbf;
+    --accent: #e8a33a;
+    --light-blue: #eef4fb;
+    --pale: #f7f9fd;
+    --green: #3a9e72;
+    --red: #d94f4f;
+    --border: #d0dce8;
+    --text: #2c3a52;
+    --muted: #7a8fa8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--pale);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #2a4080 60%, #3a5aa0 100%);
+    color: white;
+    padding: 52px 24px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.65);
+    font-size: 13px;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 16px 60px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-top: 36px;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sky);
+    border-left: 3px solid var(--accent);
+    padding-left: 10px;
+    margin-bottom: 16px;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .tl-item {
+    display: flex;
+    gap: 16px;
+    position: relative;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: 56px;
+    top: 32px;
+    bottom: -4px;
+    width: 2px;
+    background: var(--border);
+  }
+  .tl-item:last-child::before { display: none; }
+  .tl-date {
+    flex-shrink: 0;
+    width: 52px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: right;
+    padding-top: 14px;
+    line-height: 1.3;
+  }
+  .tl-dot {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--sky);
+    margin-top: 18px;
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--sky);
+    position: relative;
+    z-index: 1;
+  }
+  .tl-dot.accent { background: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .tl-dot.green { background: var(--green); box-shadow: 0 0 0 2px var(--green); }
+  .tl-content {
+    flex: 1;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 8px 0 8px;
+  }
+  .tl-content strong {
+    font-size: 14px;
+    color: var(--navy);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .tl-content p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .tl-content .tag {
+    display: inline-block;
+    background: var(--light-blue);
+    color: var(--sky);
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .tl-content .tag.red { background: #fff0f0; color: var(--red); }
+  .tl-content .tag.green { background: #f0faf5; color: var(--green); }
+
+  /* CARD GRID */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .card ul {
+    list-style: none;
+    font-size: 12.5px;
+    color: var(--text);
+  }
+  .card ul li {
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .card ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .card a {
+    color: var(--sky);
+    text-decoration: none;
+    word-break: break-all;
+    font-size: 11px;
+  }
+  .card a:hover { text-decoration: underline; }
+
+  /* TABLE */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    background: white;
+  }
+  th {
+    background: var(--navy);
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--pale); }
+  .check { color: var(--green); font-weight: 700; }
+
+  /* BONUS TABLE */
+  .bonus-table th { background: #2a4080; }
+
+  /* BAND STRATEGY */
+  .band-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .band-card {
+    border-radius: 10px;
+    padding: 14px;
+    border: 1px solid var(--border);
+  }
+  .band-card.a { background: #fff8ed; border-color: #f5c86a; }
+  .band-card.b { background: #f0f7ff; border-color: #a0c4e8; }
+  .band-card.c { background: #f0faf5; border-color: #8ecfb0; }
+  .band-card .band-label {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .band-card.a .band-label { color: var(--accent); }
+  .band-card.b .band-label { color: var(--sky); }
+  .band-card.c .band-label { color: var(--green); }
+  .band-card p { font-size: 12px; color: var(--text); line-height: 1.5; }
+
+  /* OVERSEAS */
+  .overseas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .overseas-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .overseas-card .flag { font-size: 22px; margin-bottom: 6px; }
+  .overseas-card h3 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .overseas-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* CHECKLIST */
+  .checklist {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 8px;
+  }
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+  }
+  .checklist-item .icon { font-size: 15px; }
+
+  /* LINKS BOX */
+  .links-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .link-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 7px;
+  }
+  .link-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .link-row .link-label { color: var(--navy); font-weight: 500; }
+  .link-row a { color: var(--sky); text-decoration: none; font-size: 11px; word-break: break-all; }
+  .link-row a:hover { text-decoration: underline; }
+
+  /* ALERT BOX */
+  .alert {
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .alert.yellow { background: #fff8e6; border: 1px solid #f5c86a; }
+  .alert.red { background: #fff0f0; border: 1px solid #f5a0a0; }
+  .alert.blue { background: var(--light-blue); border: 1px solid #a0c4e8; }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert p { font-size: 12.5px; line-height: 1.6; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .band-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">F.6 家長會 · 12 June 2026</div>
+  <h1>DSE 2026 放榜攻略</h1>
+  <div class="hero-sub">重點時間表 · 收生要求對比 · 升學路線 · 重要連結</div>
+</div>
+
+<div class="container">
+
+  <!-- TIMELINE -->
+  <div class="section">
+    <div class="section-title">重要時間表</div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date">24 Jun</div>
+        <div class="tl-dot accent"></div>
+        <div class="tl-content">
+          <strong>JUPAS 選課修改時間表公佈</strong>
+          <p>早上 9 時起登入 JUPAS 帳戶查閱各人獲分配的 24 小時修改時段，記得設定提醒！</p>
+          <span class="tag">只有一次機會</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">6 Jul</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>E-APP 第二輪申請截止</strong>
+          <p>非 JUPAS 全日制本地認可副學位及學士學位課程申請系統</p>
+          <span class="tag"><a href="https://www.eapp.gov.hk/en/" target="_blank">www.eapp.gov.hk</a></span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">7–11 Jul</div>
+        <div class="tl-dot accent"></div>
+        <div class="tl-content">
+          <strong>放榜前準備週</strong>
+          <p>自評成績、研究各院校申請程序（網上或親臨、截止日期、所需文件）</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">15 Jul<br>週三</div>
+        <div class="tl-dot green"></div>
+        <div class="tl-content">
+          <strong>🎓 DSE 放榜日</strong>
+          <p>學校安排：早上 8:30 禮堂領取成績，班主任及 CLP 老師在場提供意見，家長坐禮堂後方</p>
+          <span class="tag green">MCS 禮堂 8:30am</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">15–18 Jul</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>JUPAS 選課修改（各人獲分配的 24 小時時段）</strong>
+          <p>修改及確認課程選擇，只有一次機會。申請覆核時，假設覆核<strong>不成功</strong>去做 JUPAS 選擇</p>
+          <span class="tag red">留意申請覆核截止日期（一般 3 日內）</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">5 Aug</div>
+        <div class="tl-dot accent"></div>
+        <div class="tl-content">
+          <strong>JUPAS 主輪取錄結果公佈</strong>
+          <p>記得先接受 offer！主輪 offer 可移動位置，但不能刪除，亦不能放在第 1 位</p>
+          <span class="tag red">先 Accept the offer！</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">6 Aug</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>繳交接受費 + 登記主輪 offer</strong>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">12 Aug</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>覆核/核對結果公佈</strong>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">13 Aug</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>申請基於覆核結果重新考慮</strong>
+          <p>只適用於升級結果、想爭取更好 offer 的同學。接受更好 offer 後須放棄原 offer</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">20 Aug</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <strong>重新考慮結果公佈 + 繳費</strong>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">25 Aug</div>
+        <div class="tl-dot green"></div>
+        <div class="tl-content">
+          <strong>Clearing Round offer + 繳費</strong>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- UER TABLE -->
+  <div class="section">
+    <div class="section-title">各大學最低入學要求（UER）對比</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>大學</th>
+            <th>中文</th>
+            <th>英文</th>
+            <th>數學</th>
+            <th>公民</th>
+            <th>選修 1</th>
+            <th>選修 2</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>HKU</strong></td>
+            <td>3</td><td>3</td><td>2</td><td>A</td><td>3</td><td>3</td>
+          </tr>
+          <tr>
+            <td><strong>CUHK</strong></td>
+            <td>3</td><td>3</td><td>2</td><td>A</td><td>3</td><td>3</td>
+          </tr>
+          <tr>
+            <td><strong>HKUST</strong></td>
+            <td>3</td><td>3</td><td>2</td><td>A</td><td>3</td><td>3</td>
+          </tr>
+          <tr>
+            <td><strong>HKBU</strong></td>
+            <td>3</td><td>3</td><td>2</td><td>A</td><td>3</td><td>3</td>
+          </tr>
+          <tr>
+            <td><strong>CityU</strong></td>
+            <td>3</td><td>3</td><td>2</td><td>A</td><td>3</td><td>3</td>
+          </tr>
+          <tr>
+            <td><strong>PolyU</strong></td>
+            <td>3</td><td>3</td><td>2</td><td>A</td><td>3</td><td>3</td>
+          </tr>
+          <tr>
+            <td><strong>EdUHK</strong></td>
+            <td>3</td><td>3</td><td>2</td><td>A</td><td>2</td><td>2</td>
+          </tr>
+          <tr>
+            <td><strong>LingnanU</strong></td>
+            <td>3</td><td>3</td><td>2</td><td>A</td><td>2</td><td>2</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="alert yellow" style="margin-top:10px;">
+      <div class="alert-icon">💡</div>
+      <p>M1/M2 成績等同一科選修科，可計入 UER（個別課程除外）</p>
+    </div>
+  </div>
+
+  <!-- BONUS POINTS -->
+  <div class="section">
+    <div class="section-title">加分機制（HKU / CUHK / HKUST / PolyU / CityU）</div>
+    <div class="table-wrap">
+      <table class="bonus-table">
+        <thead>
+          <tr>
+            <th>DSE 等級</th>
+            <th>1–4</th>
+            <th>5</th>
+            <th>5*</th>
+            <th>5**</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>加分</td>
+            <td>—</td><td>+0.5</td><td>+1</td><td>+1.5</td>
+          </tr>
+          <tr>
+            <td>實際計分</td>
+            <td>1–4 分</td><td>5.5 分</td><td>7 分</td><td>8.5 分</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FLEXIBLE ADMISSION -->
+  <div class="section">
+    <div class="section-title">彈性入學安排對比（未達 UER 一科）</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>大學</th>
+            <th>條件</th>
+            <th>要求</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>HKU</strong></td>
+            <td>英/中/其中一科選修低一級</td>
+            <td>成績按課程公式 × 90%；必須放 Band A；通過面試</td>
+          </tr>
+          <tr>
+            <td><strong>CUHK</strong></td>
+            <td>單一科目低一級</td>
+            <td>只適用於部分課程；全面考慮學術及非學術表現；面試</td>
+          </tr>
+          <tr>
+            <td><strong>HKUST</strong></td>
+            <td>任一核心科（除公民）低一級</td>
+            <td>分數高於 2025 年課程中位數；放 Band A</td>
+          </tr>
+          <tr>
+            <td><strong>CityU</strong></td>
+            <td>任一科（除公民）低一級</td>
+            <td>分數達指定門檻；面試；放 Band A</td>
+          </tr>
+          <tr>
+            <td><strong>PolyU</strong></td>
+            <td>任一科（除公民）低一級</td>
+            <td>Best 5 達指定分數；放 Band A</td>
+          </tr>
+          <tr>
+            <td><strong>HKBU</strong></td>
+            <td>任一科（除公民）低一級</td>
+            <td>須取得合共兩粒星（5** 或 兩科 5*）</td>
+          </tr>
+          <tr>
+            <td><strong>EdUHK</strong></td>
+            <td>任一科（除公民及相關科）低一級</td>
+            <td>5* 或以上成績；或分數達上屆課程整體平均分；放 Band A</td>
+          </tr>
+          <tr>
+            <td><strong>LingnanU</strong></td>
+            <td>中文或數學低一級</td>
+            <td>放 Band A；全面考慮整體學術表現</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- BAND A STRATEGY -->
+  <div class="section">
+    <div class="section-title">Band A 策略</div>
+    <div class="band-grid">
+      <div class="band-card a">
+        <div class="band-label">A1</div>
+        <p>最心儀課程，較進取<br>達到 LQ / Expected Score 即可申請</p>
+      </div>
+      <div class="band-card b">
+        <div class="band-label">A2</div>
+        <p>第二心儀課程<br>達到 Median，不低於 LQ / Expected Score</p>
+      </div>
+      <div class="band-card c">
+        <div class="band-label">A3</div>
+        <p>第三心儀課程，最穩陣<br>高於 Median，甚至 UQ 以上</p>
+      </div>
+    </div>
+    <div class="alert blue" style="margin-top:12px;">
+      <div class="alert-icon">📌</div>
+      <p>JUPAS 最多 20 個選擇；放榜後可更改順序、刪除、替換最多 5 個，或新增最多 5 個課程</p>
+    </div>
+  </div>
+
+  <!-- SSSDP -->
+  <div class="section">
+    <div class="section-title">指定專業／界別課程資助計劃（SSSDP）</div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>📋 基本資料</h3>
+        <ul>
+          <li>2026/27 共 4,781 個學額</li>
+          <li>57 個自資學士課程</li>
+          <li>資助額 $46,780 至 $89,620</li>
+          <li>透過 JUPAS 申請</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>💡 例子：物理治療</h3>
+        <ul>
+          <li>HKMU 物理治療（榮譽）理學士</li>
+          <li>原本學費：$185,320/年</li>
+          <li>SSSDP 最高資助：-$89,620</li>
+          <li>資助後：約 <strong>$95,700/年</strong></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🔗 HKMU JUPAS 課程</h3>
+        <ul>
+          <li>49 個 JUPAS 課程（2026/27）</li>
+          <li>150+ 個學術課程</li>
+          <li>21 個 SSSDP 課程（1,365 學額）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUPAS SCORE LINKS -->
+  <div class="section">
+    <div class="section-title">各大學收生分數 / 計分工具</div>
+    <div class="links-box">
+      <div class="link-row">
+        <span class="link-label">JUPAS 收生統計</span>
+        <a href="https://www.jupas.edu.hk/en/page/detail/3667/" target="_blank">jupas.edu.hk/page/detail/3667</a>
+      </div>
+      <div class="link-row">
+        <span class="link-label">HKU 預期分數 2026</span>
+        <a href="https://admissions.hku.hk/sites/default/files/2026-06/HKU-JUPAS-Expected-Score-2026.pdf" target="_blank">HKU Expected Score PDF</a>
+      </div>
+      <div class="link-row">
+        <span class="link-label">CUHK 收生資料 2026</span>
+        <a href="https://admission.cuhk.edu.hk/wp-content/uploads/2025/05/Useful-Information-for-JUPAS-Applicants-2026.pdf" target="_blank">CUHK JUPAS Info PDF</a>
+      </div>
+      <div class="link-row">
+        <span class="link-label">CityU 彈性入學分數門檻</span>
+        <a href="https://www.cityu.edu.hk/admo/sites/default/files/2026-05/2026_JUPAS_FlexibleAdmissionThresholdScore.pdf" target="_blank">CityU Flexible Admission PDF</a>
+      </div>
+      <div class="link-row">
+        <span class="link-label">PolyU 彈性入學分數</span>
+        <a href="https://www.polyu.edu.hk/aradm/jupas/flexible_admission_score.pdf" target="_blank">PolyU Flexible Admission PDF</a>
+      </div>
+      <div class="link-row">
+        <span class="link-label">自資院校課程（Concourse）</span>
+        <a href="https://www.cspe.edu.hk/en/institution-list.page#" target="_blank">cspe.edu.hk</a>
+      </div>
+      <div class="link-row">
+        <span class="link-label">課程認可查詢（iPass）</span>
+        <a href="https://www.cspe.edu.hk/en/ipass/index.html" target="_blank">cspe.edu.hk/ipass</a>
+      </div>
+      <div class="link-row">
+        <span class="link-label">E-APP 系統</span>
+        <a href="https://www.eapp.gov.hk/en/" target="_blank">eapp.gov.hk</a>
+      </div>
+      <div class="link-row">
+        <span class="link-label">中六學生資訊專頁</span>
+        <a href="https://s6.edb.edcity.hk/en/" target="_blank">s6.edb.edcity.hk</a>
+      </div>
+      <div class="link-row">
+        <span class="link-label">E-導航（課程搜尋）</span>
+        <a href="https://enavigator.edb.hkedcity.net/main/index.php" target="_blank">enavigator.edb.hkedcity.net</a>
+      </div>
+      <div class="link-row">
+        <span class="link-label">VTC 升學階梯</span>
+        <a href="https://www.vtc.edu.hk/admission/en/progression-ladder-s6/" target="_blank">vtc.edu.hk</a>
+      </div>
+      <div class="link-row">
+        <span class="link-label">應用教育文憑（DAE）</span>
+        <a href="https://www.dae.edu.hk/daepublic/dae_pathwayinfo.aspx" target="_blank">dae.edu.hk</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERSEAS -->
+  <div class="section">
+    <div class="section-title">海外升學路線</div>
+    <div class="overseas-grid">
+      <div class="overseas-card">
+        <div class="flag">🇬🇧</div>
+        <h3>英國（UCAS）</h3>
+        <p>最多持 2 個 offer（Firm + Insurance）。Clearing Round：7月2日至10月19日。放榜後盡快 email 成績單給大學</p>
+      </div>
+      <div class="overseas-card">
+        <div class="flag">🇨🇦</div>
+        <h3>加拿大</h3>
+        <p>大學部分有春季入學。College 入學要求較低（DSE Level 2），1月開課，讀兩年可升讀大學</p>
+      </div>
+      <div class="overseas-card">
+        <div class="flag">🇺🇸</div>
+        <h3>美國</h3>
+        <p>可查仍接受申請的院校。無 SAT/ACT 可找 test-optional 學校。Community College 只需高中畢業</p>
+      </div>
+      <div class="overseas-card">
+        <div class="flag">🇦🇺🇳🇿</div>
+        <h3>澳洲 / 紐西蘭</h3>
+        <p>憑 DSE 成績申請，翌年 2 月入學。直接向大學申請，一般 3 週內有結果。未達標可讀 Foundation Course</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- THINGS TO BRING -->
+  <div class="section">
+    <div class="section-title">放榜日要帶備的物品</div>
+    <div class="checklist">
+      <div class="checklist-item"><span class="icon">🪪</span> 身份證</div>
+      <div class="checklist-item"><span class="icon">📷</span> 學生相片</div>
+      <div class="checklist-item"><span class="icon">📋</span> SLP 報告及副本</div>
+      <div class="checklist-item"><span class="icon">💵</span> 現金</div>
+      <div class="checklist-item"><span class="icon">✏️</span> 文具（筆、釘書機、漿糊）</div>
+      <div class="checklist-item"><span class="icon">🚇</span> 八達通</div>
+      <div class="checklist-item"><span class="icon">📱</span> 手機及充電器</div>
+      <div class="checklist-item"><span class="icon">☂️</span> 雨傘</div>
+      <div class="checklist-item"><span class="icon">💧</span> 飲用水</div>
+      <div class="checklist-item"><span class="icon">🧻</span> 紙巾</div>
+      <div class="checklist-item"><span class="icon">🌬️</span> 手持電扇</div>
+      <div class="checklist-item"><span class="icon">💆</span> 梳子</div>
+    </div>
+  </div>
+
+  <!-- REMARKING -->
+  <div class="section">
+    <div class="section-title">申請覆核 / 核對注意事項</div>
+    <div class="alert yellow">
+      <div class="alert-icon">⚠️</div>
+      <p>最多 4 科 · 截止日期一般為放榜後 3 日內 · 須經學校申請 · 付款須於申請後 2 個日曆日內透過 7-11 或 Circle K 繳交 · 更多詳情於 2026 年 7 月 15 日放榜日公佈</p>
+    </div>
+    <div class="alert red" style="margin-top:8px;">
+      <div class="alert-icon">🔴</div>
+      <p>修改 JUPAS 選擇時，<strong>假設覆核不成功</strong>去做決定！</p>
+    </div>
+  </div>
+
+  <!-- DECISION TREE -->
+  <div class="section">
+    <div class="section-title">升學路線決策指引</div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>✅ 符合 UER + Best 5 ≥ 21</h3>
+        <ul>
+          <li>認真考慮 20 個 JUPAS 選擇（尤其 Band A）</li>
+          <li>E-APP 確認一個 conditional offer 作後備</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>⚠️ 符合 UER 但 Best 5 &lt; 21</h3>
+        <ul>
+          <li>選收分較低的 JUPAS 課程</li>
+          <li>考慮 SSSDP 課程</li>
+          <li>申請自資課程作後備</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>❌ 未符合 UER</h3>
+        <ul>
+          <li>查看是否符合彈性入學安排</li>
+          <li>申請自資副學位課程</li>
+          <li>考慮 VTC / DAE 課程</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    總結根據 F.6 家長會 PowerPoint（12 June 2026）整理 · 資料僅供參考，以各院校官方公佈為準
+  </div>
+
+</div>
+</body>
+</html>
